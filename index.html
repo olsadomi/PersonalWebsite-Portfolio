@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="The portfolio of Olsa Domi — student, author, activist, and software engineer.">
     <meta name="theme-color" content="#050714">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261219-2">
     <title>Olsa Domi — Portfolio</title>
 </head>
 <body>
@@ -36,6 +36,14 @@
         <div id="zoomed-details"></div>
     </section>
 
-    <script src="script.js"></script>
+    <dialog id="interview-video-modal" class="interview-video-modal" aria-label="UN Youth Townhall video">
+        <button class="video-modal-close" type="button" aria-label="Close video">×</button>
+        <video controls playsinline preload="metadata" poster="images/un-youth-townhall-ai-video-cover.jpg">
+            <source src="videos/un-youth-townhall-ai.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+        </video>
+    </dialog>
+
+    <script src="script.js?v=20261219-2"></script>
 </body>
 </html>

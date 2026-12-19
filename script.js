@@ -362,6 +362,14 @@ function zoomIntoPlanet(planetId) {
                 surfaceColor = 'radial-gradient(circle at 30% 30%, #ffb3ff, #ff66ff, #800080)';
                 zoomedDetails.innerHTML = `
                 <div class="details-section interviews-details">
+            <div class="interview-item interview-video-card">
+                <button class="interview-video-trigger" type="button" aria-label="Play UN Youth Townhall video">
+                    <img src="images/un-youth-townhall-ai-video-cover.jpg" alt="Olsa Domi speaking about AI at the UN Youth Townhall">
+                    <span class="video-play-icon" aria-hidden="true">▶</span>
+                </button>
+                <a class="interview-description" href="https://www.linkedin.com/posts/olsa-domi-019612273_ai-this-ai-that-should-we-all-consider-activity-7537985157992157184-im_t" target="_blank">AI, policy and the role of young people — UN Youth Townhall · December 2026<br><strong>View LinkedIn post ↗</strong></a>
+            </div>
+            <div class="interview-side-grid">
             <div class="interview-item">
                 <a href="https://www.youtube.com/watch?v=UZbO5N_iHh8" target="_blank">
                     <img src="images/orashtate1thumbnail.jpg" alt="Interview 1 Thumbnail">
@@ -398,7 +406,9 @@ function zoomIntoPlanet(planetId) {
                 </a>
                 <a class="interview-description" href="https://www.youtube.com/watch?v=ROa9LMk0CnM" target="_blank">Te rinjte formesojne te ardhmen me programet e UNICEF - Aktivizmi Qytetar - Katror Media</a>
             </div>
-             <div class="interview-item">
+            </div>
+            <div class="interview-more-grid">
+            <div class="interview-item">
         <a href="https://www.kultplus.com/libri/olsa-domi-shpalose-universin-ne-romanin-e-saj-te-pare-shpreson-te-jete-nje-instrument-inkurajimi/
 " target="_blank">
             <img src="images/kultplus.jpg" alt="News Portal 1">
@@ -412,6 +422,7 @@ function zoomIntoPlanet(planetId) {
         </a>
         <a class="interview-description" href="https://albanianeducation.net/olsa-domi-nxenesja-nga-gjakova-boton-librin-e-dyte-shkrimin-e-kam-pasion-e-ardhmja-ime-te-shkencat-kompjuterike/" target="_blank">Albanian Education - Olsa Domi, nxënësja nga Gjakova boton librin e dytë: Shkrimin e kam pasion, e ardhmja ime te shkencat kompjuterike</a>
     </div>
+    </div>
 </div>
         </div>
                 <div class="planet-surface" style="background: ${surfaceColor};"></div>
@@ -423,11 +434,19 @@ function zoomIntoPlanet(planetId) {
                 <div class="details-section forums-details">
             <div class="forum-block">
                 <div class="forum-image">
-                    <img src="images/eye.jpg" alt="European Youth Event">
+                    <img src="images/un-youth-townhall-heidelberg.jpg" alt="Olsa Domi at the UN Youth Townhall in Heidelberg">
                 </div>
-                <h3>The European Youth Event - EYE (European Parliament, Strasbourg)</h3>
-                <p>Workshop Facilitator · June 2023</p>
-                <a href="https://www.unicef.org/eca/media/30161/file/Bulletin%205%20July%202023.pdf" target="_blank" class="forum-btn">View Bulletin</a>
+                <h3>UN Youth Townhall (United Nations Youth Office, Heidelberg)</h3>
+                <p>Kosovo Representative · UNICEF Kosovo Youth Reference Group · December 2026</p>
+                <a href="https://www.linkedin.com/posts/olsa-domi-019612273_youthlead-activity-7537983840414302208-ZL6p" target="_blank" class="forum-btn">View Participation</a>
+            </div>
+            <div class="forum-block">
+                <div class="forum-image">
+                    <img src="images/etf.jpg" alt="Empowering Futures Event">
+                </div>
+                <h3>“Empowering Futures: Demystifying Career Pathways through a Youth Lens” (ETF & UNICEF ECARO, Brussels)</h3>
+                <p>Workshop Facilitator · March 2024</p>
+                <a href="https://www.unicef.org/eca/media/34181/file/Learning%20for%20careers%20ECARO.pdf" target="_blank" class="forum-btn">Download Report</a>
             </div>
             <div class="forum-block">
                 <div class="forum-image">
@@ -439,11 +458,11 @@ function zoomIntoPlanet(planetId) {
             </div>
             <div class="forum-block">
                 <div class="forum-image">
-                    <img src="images/etf.jpg" alt="Empowering Futures Event">
+                    <img src="images/eye.jpg" alt="European Youth Event">
                 </div>
-                <h3>“Empowering Futures: Demystifying Career Pathways through a Youth Lens” (ETF & UNICEF ECARO, Brussels)</h3>
-                <p>Workshop Facilitator · March 2024</p>
-                <a href="https://www.unicef.org/eca/media/34181/file/Learning%20for%20careers%20ECARO.pdf" target="_blank" class="forum-btn">Download Report</a>
+                <h3>The European Youth Event - EYE (European Parliament, Strasbourg)</h3>
+                <p>Workshop Facilitator · June 2023</p>
+                <a href="https://www.unicef.org/eca/media/30161/file/Bulletin%205%20July%202023.pdf" target="_blank" class="forum-btn">View Bulletin</a>
             </div>
         </div>
                 <div class="planet-surface" style="background: ${surfaceColor};"></div>
@@ -461,6 +480,8 @@ function zoomIntoPlanet(planetId) {
         zoomedDetails.querySelectorAll('a[target="_blank"]').forEach(link => {
             link.rel = 'noopener noreferrer';
         });
+        const videoTrigger = zoomedDetails.querySelector('.interview-video-trigger');
+        if (videoTrigger) videoTrigger.addEventListener('click', openInterviewVideo);
         document.getElementById('zoomed-content').setAttribute('aria-label', planet.textContent.trim());
         document.querySelector('.close-btn').focus();
         clone.remove();
@@ -468,6 +489,7 @@ function zoomIntoPlanet(planetId) {
 }
 
 function zoomOut() {
+    closeInterviewVideo();
     const zoomedContent = document.getElementById('zoomed-content');
     zoomedContent.classList.remove('visible');
     window.setTimeout(() => zoomedContent.classList.add('hidden'), 250);
@@ -482,6 +504,25 @@ function zoomOut() {
     title.style.opacity = '1';
     if (lastFocusedPlanet) lastFocusedPlanet.focus();
 }
+
+const interviewVideoModal = document.getElementById('interview-video-modal');
+const interviewVideo = interviewVideoModal.querySelector('video');
+
+function openInterviewVideo() {
+    interviewVideoModal.showModal();
+    interviewVideo.play().catch(() => {});
+}
+
+function closeInterviewVideo() {
+    interviewVideo.pause();
+    if (interviewVideoModal.open) interviewVideoModal.close();
+}
+
+document.querySelector('.video-modal-close').addEventListener('click', closeInterviewVideo);
+interviewVideoModal.addEventListener('click', event => {
+    if (event.target === interviewVideoModal) closeInterviewVideo();
+});
+interviewVideoModal.addEventListener('close', () => interviewVideo.pause());
 
 document.querySelectorAll('.planet').forEach(planet => {
     planet.addEventListener('click', () => zoomIntoPlanet(planet.dataset.section));
